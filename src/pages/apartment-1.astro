@@ -1,7 +1,6 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import Foto from '../components/Foto.astro';
-import { buchen } from '../data/haus';
 import { pfad } from '../data/pfad';
 const zimmer = [
   ['a1-zimmer-1', 'Doppelbett und Einzelbett', '1. Stock', 'Schlafzimmer mit Altholzwand, Doppelbett und zwei Sesseln am Fenster'],
@@ -45,8 +44,8 @@ const baeder = [
       <aside class="buchen">
         <h2>Freie Termine</h2>
         <p>Gebucht wird über unseren Partner Villa for You. Dort seht ihr Kalender und Preis für eure Tage.</p>
-        <a class="knopf" href={buchen.a1}>Ganze Wohnung, bis 13</a>
-        <a class="knopf hell" href={buchen.a1klein}>Kleinerer Preis, bis 8</a>
+        <a class="knopf" href={pfad('/buchen/#bis-13')}>Ganze Wohnung, bis 13</a>
+        <a class="knopf hell" href={pfad('/buchen/#bis-8')}>Kleinerer Preis, bis 8</a>
         <p class="klein">Bis 8 Personen sind nicht alle Schlafzimmer offen, dafür zahlt ihr weniger.</p>
         <p class="klein">Gäste geben 4,7 von 5 Punkten, bei 18 Bewertungen auf Villa for You (Dezember 2026).</p>
       </aside>
@@ -55,7 +54,7 @@ const baeder = [
 
   <section class="rand bilder">
     <div class="breit drei">
-      <Foto name="a1-wohnkueche" alt="Blick über den Holztisch zur Sofaecke" sizes="(max-width: 700px) 100vw, 800px" />
+      <Foto name="a1-esstisch" alt="Langer Holztisch mit zwölf Stühlen und Blick durch die Fensterfront" sizes="(max-width: 700px) 100vw, 800px" />
       <Foto name="a1-terrasse" alt="Dachterrasse im Winter mit Blick auf Berge und Wald" sizes="(max-width: 700px) 100vw, 400px" />
       <Foto name="a1-galerie" alt="Treppe und Diele zwischen den Zimmern" sizes="(max-width: 700px) 100vw, 400px" />
     </div>
@@ -90,7 +89,7 @@ const baeder = [
       <h2>Gut zu wissen</h2>
       <div class="wissen">
         <div><h3>In der Wohnung</h3><p>Offene Küche mit Induktionsherd, Backofen, Spülmaschine, Filterkaffeemaschine und Wasserkocher. Smart-TV und WLAN. Zwei Kinderbetten mit Bettwäsche und ein Hochstuhl.</p></div>
-        <div><h3>Im Haus geteilt</h3><p>Sauna, Skiraum und Hof nutzt ihr zusammen mit den anderen Gästen. Wollt ihr alles für euch, nehmt <a href={buchen.haus}>das ganze Haus</a>.</p></div>
+        <div><h3>Im Haus geteilt</h3><p>Sauna, Skiraum und Hof nutzt ihr zusammen mit den anderen Gästen. Wollt ihr alles für euch, nehmt <a href={pfad('/buchen/#ganzes-haus')}>das ganze Haus</a>.</p></div>
         <div><h3>Bitte beachten</h3><p>Ruhe ab 22 Uhr, nicht rauchen, nicht grillen und keine Elektroautos am Haus laden. Zur Wohnung und in der Wohnung gibt es Treppen.</p></div>
       </div>
       <p class="wege"><a href={pfad('/#groessen')}>Alle Größen vergleichen</a></p>

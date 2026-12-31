@@ -1,0 +1,32 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { buchen, kontakt } from '../data/haus';
+const angebote = [
+  { id: 'bis-6', titel: 'Bis 6 Personen', text: 'Apartment 3 vermieten wir selbst. Schreibt uns eure Reisezeit und wie viele ihr seid.',
+    wohnungen: [['Apartment 3', '3 Schlafzimmer, 130 m²', `mailto:${kontakt.mail}?subject=Anfrage%20Apartment%203`, 'Per E-Mail anfragen']] },
+  { id: 'bis-8', titel: 'Bis 8 Personen', text: 'Eine große Wohnung zum kleineren Preis. Dafür sind nicht alle Schlafzimmer offen.',
+    wohnungen: [['Apartment 1, oben', '3 Schlafzimmer, 160 m²', buchen.a1klein, 'Kalender und Preis'], ['Apartment 2, Erdgeschoss', '4 Schlafzimmer, 170 m²', buchen.a2klein, 'Kalender und Preis']] },
+  { id: 'bis-13', titel: 'Bis 13 Personen', text: 'Die ganze Wohnung mit allen Zimmern.',
+    wohnungen: [['Apartment 1, oben', '4 Schlafzimmer, 190 m²', buchen.a1, 'Kalender und Preis'], ['Apartment 2, Erdgeschoss', '5 Schlafzimmer, 180 m²', buchen.a2, 'Kalender und Preis']] },
+  { id: 'ganzes-haus', titel: 'Bis 26 Personen', text: 'Beide Apartments zusammen, die Sauna nur für euch. Seid ihr mehr als 26, fragt nach Apartment 3 dazu.',
+    wohnungen: [['Das ganze Haus', '9 Schlafzimmer, 370 m²', buchen.haus, 'Kalender und Preis']] },
+];
+---
+<Seite titel="Freie Termine und Buchen, Biber Art House" text="Freie Termine und Preise für Apartment 1, Apartment 2, Apartment 3 und das ganze Haus in Biberwier.">
+  <section class="gruen rand seitenkopf"><div class="breit">
+    <h1>Freie Termine und Buchen</h1>
+    <p>Apartment 1, Apartment 2 und das ganze Haus bucht ihr über unseren Partner Villa for You.</p>
+  </div></section>
+  <section class="rand abschnitt"><div class="breit angebote">
+    {angebote.map((a) => (
+      <article id={a.id}>
+        <div><h2>{a.titel}</h2><p>{a.text}</p></div>
+        <div class="wohnungen">
+          {a.wohnungen.map(([name, daten, link, wort]) => (
+            <div><div><h3>{name}</h3><p>{daten}</p></div><a class="knopf" href={link}>{wort}</a></div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div></section>
+</Seite>

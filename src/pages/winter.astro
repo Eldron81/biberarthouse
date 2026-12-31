@@ -1,0 +1,12 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Ziele from '../components/Ziele.astro';
+import { winter } from '../data/ziele';
+---
+<Seite titel="Winter in Biberwier, Biber Art House" text="Skigebiete, Rodeln, Langlauf und Zugspitze rund um das Biber Art House in Biberwier.">
+  <section class="gruen rand seitenkopf"><div class="breit">
+    <h1>Winter in Biberwier</h1>
+    <p>Der erste Lift ist 500 m entfernt, der Skibus hält um die Ecke. Und wer nicht fährt, rodelt, wandert oder schaut von der Zugspitze herunter.</p>
+  </div></section>
+  <Ziele ziele={winter} />
+</Seite>

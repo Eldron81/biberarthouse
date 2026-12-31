@@ -5,14 +5,15 @@ import '@fontsource/ibm-plex-sans/latin-700.css';
 import '../styles/global.css';
 import { kontakt, muster } from '../data/haus';
 import { pfad } from '../data/pfad';
-const { titel, text, start = false } = Astro.props;
+const { titel, text } = Astro.props;
 const nav = [
   ['Apartments', '/#groessen'],
+  ['Winter', '/winter/'],
+  ['Sommer', '/sommer/'],
   ['Das Haus', '/#haus'],
-  ['Winter und Sommer', '/#freizeit'],
   ['Lage', '/#lage'],
-  ['Kontakt', '/#kontakt'],
 ];
+const hier = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
 ---
 <!doctype html>
 <html lang="de">
@@ -25,20 +26,20 @@ const nav = [
     <link rel="icon" href={pfad('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#14382F" />
   </head>
-  <body class={start ? 'start' : ''}>
+  <body>
     <a class="sprung" href="#inhalt">Zum Inhalt</a>
-    {muster && <p class="muster">Muster der neuen Webseite: Startseite und Apartment 1. Die weiteren Seiten folgen.</p>}
+    {muster && <p class="muster">Muster der neuen Webseite: Startseite, Apartment 1, Winter, Sommer und Freie Termine.</p>}
     <header class="kopf rand">
       <a class="logo" href={pfad('/')}>
-        <img src={pfad(start ? '/biber-logo-heller-grund.svg' : '/biber-logo-dunkler-grund.svg')} width="1480" height="892" alt="biber art house" />
+        <img src={pfad('/biber-logo-dunkler-grund.svg')} width="1480" height="892" alt="biber art house" />
       </a>
       <button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
       <nav id="nav" aria-label="Hauptmenü">
-        {nav.map(([n, z]) => <a href={pfad(z)}>{n}</a>)}
+        {nav.map(([n, z]) => <a href={pfad(z)} aria-current={hier === z ? 'page' : undefined}>{n}</a>)}
+        <a class="navknopf" href={pfad('/buchen/')}>Freie Termine</a>
       </nav>
     </header>
     <main id="inhalt"><slot /></main>
-    <div class="tor" style={`background-image:url(${pfad('/biber-muster-tor.svg')})`}></div>
     <footer class="fuss rand" id="kontakt">
       <div class="breit fussraster">
         <div>

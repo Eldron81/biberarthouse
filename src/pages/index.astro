@@ -1,83 +1,64 @@
 ---
-import { getImage } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import Foto from '../components/Foto.astro';
-import breit from '../assets/fotos/haus-winter-breit.jpg';
-import hoch from '../assets/fotos/haus-winter-hoch.jpg';
-import { buchen, kontakt, lage, sommer, winter } from '../data/haus';
+import { buchen, kontakt, lage } from '../data/haus';
+import { nachweis } from '../data/ziele';
 import { pfad } from '../data/pfad';
-const b1 = await getImage({ src: breit, format: 'webp', width: 2000, quality: 78 });
-const b2 = await getImage({ src: breit, format: 'webp', width: 1200, quality: 78 });
-const h1 = await getImage({ src: hoch, format: 'webp', width: 860, quality: 78 });
-const a1 = pfad('/apartment-1/');
+const klein = '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 300px';
 ---
-<Seite start titel="Biber Art House: Design Apartments in Biberwier, Tirol"
-  text="Rund 400 Jahre altes Haus in Biberwier in der Tiroler Zugspitz Arena. Apartments für 6 bis 13 Personen oder das ganze Haus für bis zu 26.">
-  <section class="held">
-    <picture>
-      <source media="(max-width: 700px)" srcset={h1.src} width="860" height="1289" />
-      <img src={b1.src} srcset={`${b2.src} 1200w, ${b1.src} 2000w`} sizes="100vw" width="2000" height="1334"
-        alt="Das weiße Haus mit dem dunkelgrünen Tor im Winter, dahinter verschneite Berge" fetchpriority="high" />
-    </picture>
-    <div class="heldtext rand">
-      <h1>Altes Haus,<br />viel Platz für alle</h1>
-      <p>Design Apartments in Biberwier in der Tiroler Zugspitz Arena. Für sechs Freunde, zwei Familien oder alle zusammen.</p>
+<Seite titel="Biber Art House: Design Apartments in Biberwier, Tirol"
+  text="Rund 400 Jahre altes Haus in Biberwier in der Tiroler Zugspitz Arena, kernsaniert. Apartments für 6 bis 13 Personen oder das ganze Haus für bis zu 26.">
+  <section class="held gruen">
+    <div class="heldtext">
+      <h1>Altes Haus, kernsaniert.<br />Viel Platz für alle.</h1>
+      <p>Rund 400 Jahre alte Mauern, innen modern ausgebaut: Design Apartments in Biberwier in der Tiroler Zugspitz Arena.</p>
     </div>
+    <Foto sofort name="haus-saniert" alt="Das sanierte Haus in der Dämmerung: weiße Mauern, Altholz, große Glasgaube, beleuchtete Fassade" sizes="(max-width: 900px) 100vw, 62vw" />
   </section>
-  <div class="tor" style={`background-image:url(${pfad('/biber-muster-tor.svg')})`}></div>
 
-  <section class="rand abschnitt" id="groessen">
+  <section class="rand groessenteil" id="groessen">
     <div class="breit">
       <div class="frage">
         <h2>Wie viele seid ihr?</h2>
         <div class="zaehler" hidden>
           <button type="button" data-schritt="-1" aria-label="Eine Person weniger">−</button>
-          <output id="anzahl">8</output>
+          <output id="anzahl">2</output>
           <button type="button" data-schritt="1" aria-label="Eine Person mehr">+</button>
         </div>
-        <p class="antwort" id="antwort" aria-live="polite">Wir haben Platz für kleine Runden und für sehr große.</p>
+        <p class="antwort" id="antwort" aria-live="polite">Ihr könnt jede Wohnung nehmen oder das ganze Haus.</p>
       </div>
-
       <div class="groessen">
-        <article data-von="1" data-bis="6">
-          <p class="zahl"><span>bis</span> 6</p>
-          <div class="ohnefoto" style={`background-image:url(${pfad('/biber-muster-tor.svg')})`}><span>Fotos folgen</span></div>
-          <div>
-            <h3>Apartment 3</h3>
-            <p>Unsere kleinste Wohnung, auf zwei Ebenen unter dem Dach.</p>
-            <p class="daten">3 Schlafzimmer, 2 Bäder, 130 m²</p>
-            <p class="wege"><a href={`mailto:${kontakt.mail}?subject=Anfrage%20Apartment%203`}>Direkt bei uns anfragen</a></p>
-          </div>
+        <article data-bis="6">
+          <div class="ohnefoto"><span>Fotos folgen</span></div>
+          <p class="zahl">bis 6</p>
+          <h3>Apartment 3</h3>
+          <p>Unsere kleinste Wohnung, auf zwei Ebenen unter dem Dach.</p>
+          <p class="daten">3 Schlafzimmer, 130 m²</p>
+          <p class="wege"><a href={`mailto:${kontakt.mail}?subject=Anfrage%20Apartment%203`}>Direkt bei uns anfragen</a></p>
         </article>
-        <article data-von="1" data-bis="8">
-          <p class="zahl"><span>bis</span> 8</p>
-          <Foto name="a1-sofa" alt="Sofaecke unter dem offenen Dachstuhl in Apartment 1" sizes="(max-width: 700px) 100vw, 420px" />
-          <div>
-            <h3>Apartment 1 oder 2, zum kleineren Preis</h3>
-            <p>Nicht alle Schlafzimmer sind offen, dafür zahlt ihr weniger. Die Wohnung teilt ihr mit niemandem.</p>
-            <p class="daten">3 oder 4 Schlafzimmer, 160 oder 170 m²</p>
-            <p class="wege"><a href={buchen.a1klein}>Freie Termine Apartment 1</a><a href={buchen.a2klein}>Freie Termine Apartment 2</a></p>
-          </div>
+        <article data-bis="8">
+          <Foto name="a1-sofa" alt="Sofaecke mit alten Balken in Apartment 1" sizes={klein} />
+          <p class="zahl">bis 8</p>
+          <h3>Apartment 1 oder 2, zum kleineren Preis</h3>
+          <p>Nicht alle Schlafzimmer sind offen, dafür zahlt ihr weniger. Die Wohnung gehört nur euch.</p>
+          <p class="daten">3 oder 4 Schlafzimmer, ab 160 m²</p>
+          <p class="wege"><a href={pfad('/buchen/#bis-8')}>Freie Termine</a></p>
         </article>
-        <article data-von="1" data-bis="13">
-          <p class="zahl"><span>bis</span> 13</p>
-          <Foto name="a2-esstisch" alt="Langer Holztisch mit Eckbank in Apartment 2" sizes="(max-width: 700px) 100vw, 420px" />
-          <div>
-            <h3>Apartment 1 oben oder Apartment 2 im Erdgeschoss</h3>
-            <p>Die ganze Wohnung mit allen Zimmern. Oben mit Dachterrasse, unten alles auf einer Ebene.</p>
-            <p class="daten">4 oder 5 Schlafzimmer, 190 oder 180 m²</p>
-            <p class="wege"><a href={a1}>Apartment 1 ansehen</a><a href={buchen.a2}>Freie Termine Apartment 2</a></p>
-          </div>
+        <article data-bis="13">
+          <Foto name="a2-esstisch" alt="Langer Holztisch mit Eckbank in Apartment 2" sizes={klein} />
+          <p class="zahl">bis 13</p>
+          <h3>Apartment 1 oben oder Apartment 2 im Erdgeschoss</h3>
+          <p>Mit allen Zimmern. Oben mit Dachterrasse, unten alles auf einer Ebene.</p>
+          <p class="daten">4 oder 5 Schlafzimmer, ab 180 m²</p>
+          <p class="wege"><a href={pfad('/apartment-1/')}>Apartment 1 ansehen</a><a href={pfad('/buchen/#bis-13')}>Freie Termine</a></p>
         </article>
-        <article data-von="1" data-bis="26">
-          <p class="zahl"><span>bis</span> 26</p>
-          <Foto name="haus-rueckseite" alt="Rückseite des Hauses mit Altholzfassade und Eingang im Schnee" sizes="(max-width: 700px) 100vw, 420px" />
-          <div>
-            <h3>Das ganze Haus</h3>
-            <p>Apartment 1 und 2 zusammen, die Sauna nur für euch. Zwischen den Wohnungen gibt es keine Verbindungstür.</p>
-            <p class="daten">9 Schlafzimmer, 8 Bäder, 370 m²</p>
-            <p class="wege"><a href={buchen.haus}>Freie Termine ganzes Haus</a></p>
-          </div>
+        <article data-bis="26">
+          <Foto name="haus-rueckseite" alt="Rückseite des Hauses mit Altholzfassade und Eingang im Schnee" sizes={klein} />
+          <p class="zahl">bis 26</p>
+          <h3>Das ganze Haus</h3>
+          <p>Apartment 1 und 2 zusammen, die Sauna nur für euch. Zwischen den Wohnungen gibt es keine Verbindungstür.</p>
+          <p class="daten">9 Schlafzimmer, 370 m²</p>
+          <p class="wege"><a href={pfad('/buchen/#ganzes-haus')}>Freie Termine</a></p>
         </article>
       </div>
     </div>
@@ -86,14 +67,12 @@ const a1 = pfad('/apartment-1/');
   <section class="gruen rand abschnitt" id="haus">
     <div class="breit">
       <div class="zweispaltig">
-        <h2>Rund 400 Jahre alt, 2022 saniert</h2>
-        <div>
-          <p>Gebaut wurde es als Bauernhaus, dann war es fast in Vergessenheit geraten. Wir haben die alten Balken bewahrt und modernen Komfort dazugebracht. Den Dachstuhl seht ihr heute über dem Esstisch.</p>
-        </div>
+        <h2>Was alt und schön war, ist geblieben</h2>
+        <p>Gebaut wurde das Haus als Bauernhaus, dann war es fast in Vergessenheit geraten. 2022 haben wir es kernsaniert. Die alten Balken tragen heute eine offene Wohnküche mit neuer Technik, neuen Bädern und großen Fenstern.</p>
       </div>
       <div class="vorher">
         <figure><Foto name="dachstuhl-vorher" alt="Der alte Dachstuhl während der Sanierung, Boden offen, Balken und Schutt" sizes="(max-width: 700px) 100vw, 620px" /><figcaption>Während der Sanierung</figcaption></figure>
-        <figure><Foto name="a1-wohnkueche" alt="Heutige Wohnküche mit langem Holztisch unter hellen Balken" sizes="(max-width: 700px) 100vw, 620px" /><figcaption>Heute, Wohnküche in Apartment 1</figcaption></figure>
+        <figure><Foto name="a1-kueche" alt="Heutige Wohnküche mit langem Holztisch, weißer Küche und alten Balken" sizes="(max-width: 700px) 100vw, 620px" /><figcaption>Heute, Wohnküche in Apartment 1</figcaption></figure>
       </div>
     </div>
   </section>
@@ -110,16 +89,14 @@ const a1 = pfad('/apartment-1/');
     </div>
   </section>
 
-  <section class="freizeit" id="freizeit">
-    <div class="winter">
-      <h2>Winter</h2>
-      <p>Sieben Skigebiete liegen in der Tiroler Zugspitz Arena, zusammen rund 140 km Pisten. Das nächste beginnt im Ort.</p>
-      <dl>{winter.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-    </div>
-    <div class="sommer">
-      <h2>Sommer</h2>
-      <p>Rodeln ohne Schnee, drei Bergseen auf einer Runde, und mit dem Rad geht es per Bahn nach oben.</p>
-      <dl>{sommer.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  <section class="rand jahreszeiten" id="freizeit">
+    <div class="breit">
+      <h2>Was ihr hier erlebt</h2>
+      <div class="zwei">
+        <a href={pfad('/winter/')}><Foto name="w-grubigstein" alt="Verschneite Zugspitze über dem Becken von Lermoos" sizes="(max-width: 700px) 100vw, 620px" /><strong>Winter</strong><span>Skifahren ab 500 m, Rodelabende, Loipen und die Zugspitze</span></a>
+        <a href={pfad('/sommer/')}><Foto name="s-seebensee" alt="Seebensee in einer Almwiese vor der Zugspitze" sizes="(max-width: 700px) 100vw, 620px" /><strong>Sommer</strong><span>Sommerrodelbahn, Mountaincarts, Bergseen und Biketrails</span></a>
+      </div>
+      <p class="klein bildnachweis">Fotos: {['w-grubigstein', 's-seebensee'].map((f, i) => <>{i > 0 && ', '}<a href={nachweis[f][4]}>{nachweis[f][0]}</a> von {nachweis[f][1]}, <a href={nachweis[f][3]}>{nachweis[f][2]}</a></>)}. Zugeschnitten.</p>
     </div>
   </section>
 
@@ -143,18 +120,17 @@ const a1 = pfad('/apartment-1/');
     const aus = document.getElementById('anzahl')!;
     const antwort = document.getElementById('antwort')!;
     const karten = [...document.querySelectorAll<HTMLElement>('.groessen article')];
-    let n = 8;
+    let n = 2;
     zaehler.hidden = false;
     const zeige = () => {
       aus.textContent = String(n);
-      // passend sind die kleinsten Angebote, nicht jede größere Wohnung
-      const von = n <= 6 ? [6, 8] : n <= 8 ? [8] : n <= 13 ? [13] : [26];
-      karten.forEach((k) => k.classList.toggle('blass', !von.includes(Number(k.dataset.bis))));
+      karten.forEach((k) => { k.hidden = n > 26 ? k.dataset.bis !== '26' : Number(k.dataset.bis) < n; });
       antwort.textContent =
-        n <= 6 ? 'Dann passt Apartment 3, oder Apartment 1 oder 2 zum kleineren Preis.'
-        : n <= 8 ? 'Dann passt Apartment 1 oder 2 zum kleineren Preis.'
-        : n <= 13 ? 'Dann nehmt ihr Apartment 1 oder Apartment 2.'
-        : n <= 26 ? 'Dann gehört euch das ganze Haus.'
+        n === 1 ? 'Allein im alten Haus? Geht auch.'
+        : n <= 6 ? 'Ihr könnt jede Wohnung nehmen oder das ganze Haus.'
+        : n <= 8 ? 'Am günstigsten ist eine Wohnung zum kleineren Preis.'
+        : n <= 13 ? 'Ihr passt in eine ganze Wohnung.'
+        : n <= 26 ? 'Für euch ist das ganze Haus richtig.'
         : 'Mit Apartment 3 dazu ist Platz für bis zu 32. Schreibt uns einfach.';
     };
     zaehler.addEventListener('click', (e) => {

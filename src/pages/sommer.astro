@@ -1,0 +1,12 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Ziele from '../components/Ziele.astro';
+import { sommer } from '../data/ziele';
+---
+<Seite titel="Sommer in Biberwier, Biber Art House" text="Sommerrodelbahn, Mountaincarts, Bergseen, Wandern und Biken rund um das Biber Art House in Biberwier.">
+  <section class="gruen rand seitenkopf"><div class="breit">
+    <h1>Sommer in Biberwier</h1>
+    <p>Rodelbahn und Mountaincarts im Ort, drei Seen auf einer Runde und Berge für jeden Anspruch.</p>
+  </div></section>
+  <Ziele ziele={sommer} textZuerst />
+</Seite>

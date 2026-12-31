@@ -20,17 +20,6 @@ export const buchen = {
   a2klein: v + '8-persons-a4756',
 };
 
-export const winter = [
-  ['Skibus, Haltestelle Silberleiten', '150 m'],
-  ['Skilift Biberwier', '500 m'],
-  ['Ehrwalder Alm', '5,9 km'],
-  ['Zugspitze, Talstation', '7,8 km'],
-];
-export const sommer = [
-  ['Sommerrodelbahn Biberwier, 40 Steilkurven', '1,3 km lang'],
-  ['Drei-Seen-Wanderung ab Weißensee', '9 km, 3 Std.'],
-  ['Marienbergbahn und Grubigsteinbahn', 'Räder fahren mit'],
-];
 export const lage = [
   ['Restaurant', '50 m'],
   ['Supermarkt in Biberwier', '630 m'],

@@ -1,0 +1,57 @@
+---
+import Foto from './Foto.astro';
+import { nachweis, type Ziel } from '../data/ziele';
+const { ziele, textZuerst = false } = Astro.props as { ziele: Ziel[]; textZuerst?: boolean };
+const mit = ziele.filter((z) => z.foto);
+const rest = ziele.filter((z) => !z.foto);
+// ein einzelnes Ziel ohne Foto füllt die Lücke neben dem letzten Bild
+const luecke = mit.length % 2 === 1 && rest.length === 1 ? rest : [];
+const ohne = luecke.length ? [] : rest;
+const quellen = mit.map((z) => nachweis[z.foto!]).filter(Boolean);
+---
+<div class:list={["zielteile", { umgekehrt: textZuerst }]}>
+<section class="rand abschnitt">
+  <div class="breit ziele">
+    {mit.map((z) => (
+      <article>
+        <Foto name={z.foto} alt={z.alt} sizes="(max-width: 800px) 100vw, 600px" />
+        <h2>{z.name}</h2>
+        <p class="ort">{z.ort}</p>
+        <p>{z.text}</p>
+        <ul class="fakten">{z.fakten.map((f) => <li>{f}</li>)}</ul>
+        <p class="wege"><a href={z.link}>Zeiten und Einzelheiten</a></p>
+      </article>
+    ))}
+    {luecke.map((z) => (
+      <article class="moos fuellt">
+        <h2>{z.name}</h2>
+        <p class="ort">{z.ort}</p>
+        <p>{z.text}</p>
+        <ul class="fakten">{z.fakten.map((f) => <li>{f}</li>)}</ul>
+        <p class="wege"><a href={z.link}>Zeiten und Einzelheiten</a></p>
+      </article>
+    ))}
+  </div>
+</section>
+{ohne.length > 0 && <section class="moos rand abschnitt">
+  <div class="breit">
+    <div class="weitere">
+      {ohne.map((z) => (
+        <article>
+          <h2>{z.name}</h2>
+          <p class="ort">{z.ort}</p>
+          <p>{z.text}</p>
+          <ul class="fakten">{z.fakten.map((f) => <li>{f}</li>)}</ul>
+          <p class="wege"><a href={z.link}>Zeiten und Einzelheiten</a></p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>}
+</div>
+<section class="rand quellen">
+  <div class="breit klein">
+    <p>Zeiten, Längen und Preise legen die Betreiber fest. Stand 31. Dezember 2026, bitte vor dem Ausflug prüfen.</p>
+    {quellen.length > 0 && <p>Fotos: {quellen.map(([titel, autor, lizenz, lizenzlink, seite], i) => <>{i > 0 && ', '}<a href={seite}>{titel}</a> von {autor}, <a href={lizenzlink}>{lizenz}</a></>)}. Zugeschnitten.</p>}
+  </div>
+</section>
