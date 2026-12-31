@@ -1,0 +1,99 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Foto from '../components/Foto.astro';
+import { buchen } from '../data/haus';
+import { pfad } from '../data/pfad';
+const zimmer = [
+  ['a1-zimmer-1', 'Doppelbett und Einzelbett', '1. Stock', 'Schlafzimmer mit Altholzwand, Doppelbett und zwei Sesseln am Fenster'],
+  ['a1-zimmer-2', 'Doppelbett und zwei Einzelbetten', '1. Stock', 'Helles Eckzimmer mit einem Doppelbett und zwei Einzelbetten'],
+  ['a1-zimmer-3', 'Doppelbett', '1. Stock', 'Schlafzimmer mit Doppelbett, buntem Bild und rotem Sessel'],
+  ['a1-zimmer-4', 'Zwei Doppelbetten', '2. Stock, unter dem Dach', 'Violettes Doppelbett unter freiliegenden Dachbalken'],
+];
+const baeder = [
+  ['a1-bad-2', 'Dusche mit einem Bergmotiv über rotem Gras'],
+  ['a1-bad-3', 'Bad mit einer Dusche voller bunter Bilder'],
+  ['a1-bad-1', 'Bad unter dem Dach, in der Dusche ein Eiskletterer'],
+];
+---
+<Seite titel="Apartment 1 für bis zu 13 Personen, Biber Art House"
+  text="Apartment 1 im Biber Art House in Biberwier: 190 m² im 1. und 2. Stock, 4 Schlafzimmer, 4 Bäder, Dachterrasse, für bis zu 13 Personen.">
+  <section class="aheld">
+    <Foto sofort name="a1-kueche" alt="Wohnküche mit langem Holztisch, weißer Küchenzeile und alten Balken" />
+    <div class="atitel rand">
+      <div class="breit">
+        <h1>Apartment 1</h1>
+        <p>Oben im Haus, unter den alten Balken, für bis zu 13 Personen</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rand abschnitt">
+    <div class="breit ueberblick">
+      <div class="lese">
+        <h2>Ein Tisch, an dem alle Platz finden</h2>
+        <p>Die Wohnküche ist der Mittelpunkt: offener Dachstuhl, eine lange Holztafel für zwölf und daneben das Sofa. Wer kocht, ist mitten im Gespräch. Zur Wohnung gehört auch eine Dachterrasse.</p>
+        <p>Drei Schlafzimmer liegen auf derselben Ebene, das vierte eine Treppe höher. Es gibt vier Bäder, so steht morgens niemand lange an.</p>
+        <dl>
+          <div><dt>Personen</dt><dd>bis 13</dd></div>
+          <div><dt>Fläche</dt><dd>190 m²</dd></div>
+          <div><dt>Schlafzimmer</dt><dd>4</dd></div>
+          <div><dt>Bäder mit Dusche und WC</dt><dd>4</dd></div>
+          <div><dt>Stellplätze</dt><dd>3</dd></div>
+          <div><dt>Haustiere</dt><dd>bis zu 3</dd></div>
+        </dl>
+      </div>
+      <aside class="buchen">
+        <h2>Freie Termine</h2>
+        <p>Gebucht wird über unseren Partner Villa for You. Dort seht ihr Kalender und Preis für eure Tage.</p>
+        <a class="knopf" href={buchen.a1}>Ganze Wohnung, bis 13</a>
+        <a class="knopf hell" href={buchen.a1klein}>Kleinerer Preis, bis 8</a>
+        <p class="klein">Bis 8 Personen sind nicht alle Schlafzimmer offen, dafür zahlt ihr weniger.</p>
+        <p class="klein">Gäste geben 4,7 von 5 Punkten, bei 18 Bewertungen auf Villa for You (Dezember 2026).</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="rand bilder">
+    <div class="breit drei">
+      <Foto name="a1-wohnkueche" alt="Blick über den Holztisch zur Sofaecke" sizes="(max-width: 700px) 100vw, 800px" />
+      <Foto name="a1-terrasse" alt="Dachterrasse im Winter mit Blick auf Berge und Wald" sizes="(max-width: 700px) 100vw, 400px" />
+      <Foto name="a1-galerie" alt="Treppe und Diele zwischen den Zimmern" sizes="(max-width: 700px) 100vw, 400px" />
+    </div>
+  </section>
+
+  <section class="rand abschnitt">
+    <div class="breit">
+      <h2>Vier Schlafzimmer</h2>
+      <div class="zimmer">
+        {zimmer.map(([f, bett, ort, alt]) => (
+          <figure>
+            <Foto name={f} alt={alt} sizes="(max-width: 700px) 100vw, 600px" />
+            <figcaption><strong>{bett}</strong><span>{ort}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="gruen rand abschnitt">
+    <div class="breit baeder">
+      <div>
+        <h2>Jede Dusche ein Bild</h2>
+        <p>Berge, Eiskletterer, bunte Tafeln: Die Duschen sind mit großen Motiven verkleidet. Drei Bäder liegen im 1. Stock, eines oben.</p>
+      </div>
+      {baeder.map(([f, alt]) => <Foto name={f} alt={alt} sizes="(max-width: 700px) 60vw, 300px" />)}
+    </div>
+  </section>
+
+  <section class="rand abschnitt">
+    <div class="breit">
+      <h2>Gut zu wissen</h2>
+      <div class="wissen">
+        <div><h3>In der Wohnung</h3><p>Offene Küche mit Induktionsherd, Backofen, Spülmaschine, Filterkaffeemaschine und Wasserkocher. Smart-TV und WLAN. Zwei Kinderbetten mit Bettwäsche und ein Hochstuhl.</p></div>
+        <div><h3>Im Haus geteilt</h3><p>Sauna, Skiraum und Hof nutzt ihr zusammen mit den anderen Gästen. Wollt ihr alles für euch, nehmt <a href={buchen.haus}>das ganze Haus</a>.</p></div>
+        <div><h3>Bitte beachten</h3><p>Ruhe ab 22 Uhr, nicht rauchen, nicht grillen und keine Elektroautos am Haus laden. Zur Wohnung und in der Wohnung gibt es Treppen.</p></div>
+      </div>
+      <p class="wege"><a href={pfad('/#groessen')}>Alle Größen vergleichen</a></p>
+    </div>
+  </section>
+</Seite>

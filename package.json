@@ -1,0 +1,15 @@
+{
+  "name": "biberarthouse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:muster": "UNTERORDNER=/dev/neu astro build"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^6.0.2",
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6"
+  }
+}

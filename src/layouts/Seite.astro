@@ -1,0 +1,76 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '../styles/global.css';
+import { kontakt, muster } from '../data/haus';
+import { pfad } from '../data/pfad';
+const { titel, text, start = false } = Astro.props;
+const nav = [
+  ['Apartments', '/#groessen'],
+  ['Das Haus', '/#haus'],
+  ['Winter und Sommer', '/#freizeit'],
+  ['Lage', '/#lage'],
+  ['Kontakt', '/#kontakt'],
+];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={text} />
+    {muster && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={pfad('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#14382F" />
+  </head>
+  <body class={start ? 'start' : ''}>
+    <a class="sprung" href="#inhalt">Zum Inhalt</a>
+    {muster && <p class="muster">Muster der neuen Webseite: Startseite und Apartment 1. Die weiteren Seiten folgen.</p>}
+    <header class="kopf rand">
+      <a class="logo" href={pfad('/')}>
+        <img src={pfad(start ? '/biber-logo-heller-grund.svg' : '/biber-logo-dunkler-grund.svg')} width="1480" height="892" alt="biber art house" />
+      </a>
+      <button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav id="nav" aria-label="Hauptmenü">
+        {nav.map(([n, z]) => <a href={pfad(z)}>{n}</a>)}
+      </nav>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <div class="tor" style={`background-image:url(${pfad('/biber-muster-tor.svg')})`}></div>
+    <footer class="fuss rand" id="kontakt">
+      <div class="breit fussraster">
+        <div>
+          <h2>Schreibt uns</h2>
+          <p>Fragen zum Haus, zu Terminen oder zu eurer Gruppe? Wir antworten gern.</p>
+          <p><a class="gross" href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a></p>
+        </div>
+        <div>
+          <h3>Mehr vom Haus</h3>
+          <ul>
+            <li><a href={kontakt.instagram}>Instagram</a></li>
+            <li><a href={kontakt.facebook}>Facebook</a></li>
+            <li><a href={kontakt.karte}>Google Maps</a></li>
+          </ul>
+        </div>
+        <div>
+          <img src={pfad('/biber-logo-dunkler-grund.svg')} width="1480" height="892" alt="" loading="lazy" />
+          {muster && <p class="klein">Impressum und Datenschutz kommen vor dem Start dazu.</p>}
+        </div>
+      </div>
+    </footer>
+    <script>
+      const k = document.querySelector<HTMLButtonElement>('.menue')!;
+      const n = document.getElementById('nav')!;
+      const setze = (auf: boolean) => {
+        k.setAttribute('aria-expanded', String(auf));
+        n.classList.toggle('auf', auf);
+        k.textContent = auf ? 'Schließen' : 'Menü';
+      };
+      k.addEventListener('click', () => setze(k.getAttribute('aria-expanded') !== 'true'));
+      n.addEventListener('click', () => setze(false));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') setze(false); });
+    </script>
+  </body>
+</html>

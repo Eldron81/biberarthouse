@@ -1,0 +1,168 @@
+:root {
+  --tor: #14382f; --schnee: #f4f6f3; --schwarz: #111; --linde: #8ed340; --link: #146b38; --linie: #cfd6cf;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--schnee); color: var(--schwarz); font: 400 1.0625rem/1.6 'IBM Plex Sans', system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+picture { display: block; }
+h1, h2, h3, p, dl, figure, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4.75rem); letter-spacing: -.025em; line-height: 1.04; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); letter-spacing: -.018em; }
+h3 { font-size: 1.3rem; }
+p { max-width: 62ch; text-wrap: pretty; }
+p + p { margin-top: .9em; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--linde); outline-offset: 3px; }
+.rand { padding-inline: max(20px, 5vw); }
+.breit { max-width: 1240px; margin-inline: auto; }
+.abschnitt { padding-block: clamp(56px, 8vw, 112px); }
+[id] { scroll-margin-top: 24px; }
+.klein { font-size: .9rem; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 12px; top: 12px; background: #fff; padding: 10px 14px; z-index: 9; }
+.muster { max-width: none; background: var(--linde); padding: 8px max(20px, 5vw); font-size: .9rem; line-height: 1.35; }
+.tor { height: 44px; background-size: auto 88px; background-color: var(--tor); }
+
+/* Kopf */
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; background: var(--tor); position: relative; z-index: 5; }
+.logo img { width: 140px; }
+.kopf nav { display: flex; gap: clamp(16px, 2.4vw, 34px); }
+.kopf nav a { color: #fff; font-weight: 600; text-decoration: none; padding-block: 10px; }
+.kopf nav a:hover { text-decoration: underline; }
+.menue { display: none; font: 600 1rem 'IBM Plex Sans', sans-serif; min-height: 44px; padding: 0 16px; border: 1.5px solid currentColor; background: none; color: #fff; border-radius: 4px; }
+.start .kopf { position: absolute; inset-inline: 0; background: none; }
+.start .kopf nav a, .start .menue { color: var(--tor); }
+
+/* Startbild */
+.held { position: relative; background: #a9c3f0; }
+.held img { width: 100%; height: clamp(560px, 60vw, max(100svh, 680px)); object-fit: cover; object-position: 50% 42%; }
+.heldtext { position: absolute; inset-inline: 0; top: clamp(120px, 11vw, 190px); color: var(--tor); display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: end; }
+.heldtext p { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 34ch; justify-self: end; }
+
+/* Größen */
+.frage { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 16px 32px; margin-bottom: clamp(28px, 4vw, 52px); }
+.zaehler { display: flex; align-items: center; gap: 4px; }
+.zaehler[hidden] { display: none; }
+.zaehler button { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--tor); color: #fff; font: 600 1.6rem/1 'IBM Plex Sans', sans-serif; cursor: pointer; }
+.zaehler button:hover { background: #1f5447; }
+.zaehler output { font-size: 2.75rem; font-weight: 700; width: 2.1ch; text-align: center; font-variant-numeric: tabular-nums; }
+.antwort { font-size: 1.15rem; }
+.groessen article { display: grid; grid-template-columns: 200px minmax(240px, 380px) 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; padding-block: 24px; border-top: 1px solid var(--linie); transition: opacity .2s; }
+.groessen article.blass { opacity: .38; }
+.groessen article.blass:is(:hover, :focus-within) { opacity: 1; }
+.groessen img, .ohnefoto { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ohnefoto { background-size: auto 150px; display: grid; place-items: center; }
+.ohnefoto span { background: var(--schnee); padding: 6px 14px; font-weight: 600; }
+.zahl { font-weight: 700; font-size: clamp(4.5rem, 9vw, 7.5rem); line-height: .85; letter-spacing: -.05em; color: var(--tor); white-space: nowrap; }
+.zahl span { font-size: 1.15rem; letter-spacing: 0; font-weight: 600; }
+.groessen h3 + p, .groessen .daten { margin-top: .45em; }
+.daten { font-weight: 600; }
+.wege { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: .7em; max-width: none; }
+.wege a { font-weight: 600; padding-block: 8px; }
+
+/* Haus */
+.gruen { background: var(--tor); color: #fff; }
+.gruen a { color: var(--linde); }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; }
+.vorher { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 44px; }
+.vorher img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+figcaption { padding-top: 10px; }
+
+/* Sauna */
+.sauna { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px 48px; }
+.sauna > picture:first-child { grid-row: span 2; }
+.sauna img { width: 100%; height: 100%; object-fit: cover; }
+.sauna h2 { margin-bottom: .6em; }
+.sauna > picture:last-child img { aspect-ratio: 3 / 2; }
+
+/* Freizeit */
+.freizeit { display: grid; grid-template-columns: 1fr 1fr; }
+.freizeit > div { padding: clamp(48px, 7vw, 96px) max(20px, 5vw); }
+.winter { background: #cfdff7; color: #10233f; }
+.sommer { background: var(--linde); color: #10261f; }
+.freizeit p { margin: 1em 0 1.8em; min-height: 3.2em; }
+dl > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 13px; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+dd { margin: 0; font-weight: 700; text-align: right; flex: none; }
+
+/* Lage */
+.lage { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+.lage dl { margin-top: 28px; }
+.lage h2 { margin-bottom: .5em; }
+.karte { background: #dfe6dd; min-height: 420px; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+.karte p { max-width: 36ch; font-size: .95rem; }
+.karte iframe { border: 0; width: 100%; height: 100%; }
+.karte:has(iframe) { padding: 0; place-content: stretch; }
+.karte button, .knopf { display: block; background: var(--tor); color: #fff; border: 2px solid var(--tor); border-radius: 4px; font: 600 1.05rem/1.3 'IBM Plex Sans', sans-serif; padding: 13px 22px; text-decoration: none; text-align: center; cursor: pointer; }
+.karte button:hover, .knopf:hover { background: #1f5447; }
+
+/* Fuß */
+.fuss { background: var(--tor); color: #fff; padding-block: clamp(48px, 6vw, 80px); }
+.fuss a { color: #fff; }
+.fussraster { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.fuss h2 { margin-bottom: .5em; }
+.fuss ul { list-style: none; padding: 0; margin-top: 10px; }
+.fuss li a { display: inline-block; padding-block: 7px; }
+.fuss img { width: 170px; margin-bottom: 18px; }
+.gross { font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Apartment */
+.aheld img { width: 100%; height: clamp(300px, 52vw, 74svh); object-fit: cover; object-position: 50% 62%; }
+.atitel { padding-block: clamp(28px, 4vw, 52px) 0; }
+.atitel p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); margin-top: .5em; }
+.aheld + .abschnitt { padding-top: clamp(32px, 4vw, 56px); }
+.ueberblick { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+.lese h2 { margin-bottom: .6em; }
+.lese dl { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.buchen { background: #fff; padding: clamp(22px, 2.6vw, 36px); display: grid; gap: 14px; }
+.buchen p + p { margin: 0; }
+.buchen h2 { font-size: 1.6rem; }
+.knopf.hell { background: #fff; color: var(--tor); }
+.knopf.hell:hover { background: var(--schnee); }
+.drei { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.drei > :first-child { grid-row: span 2; }
+.drei img { width: 100%; height: 100%; object-fit: cover; }
+.zimmer { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; margin-top: 32px; }
+.zimmer img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.zimmer figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
+.baeder { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 16px; align-items: end; }
+.baeder h2 { margin-bottom: .6em; }
+.baeder > div { padding-right: 24px; }
+.baeder img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.wissen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin: 28px 0 32px; }
+.wissen h3 { margin-bottom: .5em; }
+
+@media (max-width: 900px) {
+  .menue { display: block; }
+  .kopf nav { display: none; }
+  .kopf nav.auf { display: grid; gap: 0; position: absolute; inset: 100% 0 auto; background: var(--tor); padding: 8px max(20px, 5vw) 20px; }
+  .start .kopf nav.auf a { color: #fff; }
+  .kopf nav.auf a { padding-block: 13px; border-top: 1px solid #ffffff2b; }
+  .groessen article { grid-template-columns: 130px 1fr; }
+  .groessen article > :last-child { grid-column: 1 / -1; }
+  .ueberblick, .lage, .zweispaltig, .wissen { grid-template-columns: 1fr; }
+  .baeder { grid-template-columns: repeat(3, 1fr); }
+  .baeder > div { grid-column: 1 / -1; padding: 0 0 12px; }
+}
+@media (max-width: 700px) {
+  .logo img { width: 112px; }
+  .tor { height: 32px; background-size: auto 64px; }
+  .held { background: var(--schnee); }
+  .held img { height: auto; aspect-ratio: 2 / 2.62; object-position: 50% 24%; }
+  .heldtext { position: static; display: block; padding-block: 26px 30px; }
+  .heldtext h1 { position: absolute; top: 96px; font-size: clamp(2.2rem, 10.4vw, 3.4rem); }
+  .heldtext p { max-width: none; }
+  .frage { grid-template-columns: 1fr; }
+  .groessen article { grid-template-columns: 1fr; gap: 14px; padding-block: 28px; }
+  .zahl { font-size: 4.6rem; }
+  .vorher, .freizeit, .sauna, .fussraster, .zimmer, .lese dl { grid-template-columns: 1fr; }
+  .freizeit p { min-height: 0; }
+  .drei { grid-template-columns: 1fr 1fr; }
+  .drei > :first-child { grid-row: auto; grid-column: 1 / -1; }
+  .drei > :not(:first-child) img { aspect-ratio: 1; }
+  .karte { min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
