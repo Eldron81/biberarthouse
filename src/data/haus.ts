@@ -8,7 +8,7 @@ export const kontakt = {
   instagram: 'https://www.instagram.com/biberarthouse/',
   facebook: 'https://www.facebook.com/people/biber-art-house/61572897813346/',
   karte: 'https://maps.app.goo.gl/tah8hBaKaDmGRq7D9',
-  karteEinbetten: 'https://www.google.com/maps?q=biber+art+house,+Biberwier&z=14&hl=de&output=embed',
+  karteEinbetten: 'https://www.google.com/maps?q=47.3783006,10.8890856&z=16&hl=de&output=embed',
 };
 
 // Hier kommt später der persönliche Link (8 %) hinein.
