@@ -1,8 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 const alle = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
-const { name, alt, sizes = '100vw', sofort = false, class: klasse } = Astro.props;
+const { name, alt, sizes = '100vw', sofort = false, frueh = sofort, class: klasse } = Astro.props;
 const src = alle[`../assets/fotos/${name}.jpg`].default;
 ---
 <Picture src={src} alt={alt} formats={['webp']} widths={[...[480, 800, 1200, 2000].filter((w) => w < src.width), Math.min(src.width, 2000)].filter((w, i, a) => a.indexOf(w) === i)} sizes={sizes}
-  quality={74} loading={sofort ? 'eager' : 'lazy'} fetchpriority={sofort ? 'high' : 'auto'} decoding={sofort ? 'sync' : 'async'} class={klasse} />
+  quality={74} loading={frueh ? 'eager' : 'lazy'} fetchpriority={sofort ? 'high' : 'auto'} decoding={sofort ? 'sync' : 'async'} class={klasse} />

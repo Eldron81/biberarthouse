@@ -12,9 +12,9 @@ const quellen = mit.map((z) => nachweis[z.foto!]).filter(Boolean);
 <div class:list={["zielteile", { umgekehrt: textZuerst }]}>
 <section class="rand abschnitt">
   <div class="breit ziele">
-    {mit.map((z) => (
+    {mit.map((z, i) => (
       <article>
-        <Foto name={z.foto} alt={z.alt} sizes="(max-width: 800px) 100vw, 600px" />
+        <Foto frueh={!textZuerst && i < 2} name={z.foto} alt={z.alt} sizes="(max-width: 800px) 100vw, 600px" />
         <h2>{z.name}</h2>
         <p class="ort">{z.ort}</p>
         <p>{z.text}</p>
